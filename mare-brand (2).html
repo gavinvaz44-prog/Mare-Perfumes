@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maré — Perfumes of Goa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --laterite: #B4906A;
+    --laterite-light: #C8A87C;
+    --laterite-pale: #EDE3D5;
+    --chapel: #F7F2EB;
+    --palm: #2E3A2F;
+    --ink: #1A1410;
+    --muted: #7A6A5A;
+    --border: rgba(180, 144, 106, 0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--chapel);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--palm);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(255,255,255,0.015) 3px,
+      rgba(255,255,255,0.015) 4px
+    );
+    pointer-events: none;
+  }
+
+  .wave-mark {
+    position: absolute;
+    top: 3rem;
+    left: 3.5rem;
+    width: 52px;
+    opacity: 0.6;
+  }
+
+  .hero-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(5rem, 10vw, 9rem);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--laterite-pale);
+    line-height: 0.9;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  .hero-sub {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--laterite);
+    margin-top: 1.2rem;
+    animation: fadeUp 1.2s 0.15s ease both;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(237,227,213,0.55);
+    margin-top: 2.5rem;
+    line-height: 1.8;
+    max-width: 280px;
+    animation: fadeUp 1.2s 0.3s ease both;
+  }
+
+  .hero-right {
+    background: var(--laterite-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bottle-illustration {
+    width: 180px;
+    animation: floatBottle 6s ease-in-out infinite;
+  }
+
+  .hero-right::after {
+    content: 'MARÉ';
+    position: absolute;
+    bottom: -1rem;
+    right: -1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11rem;
+    font-weight: 300;
+    color: rgba(180,144,106,0.1);
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: var(--laterite);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--palm);
+  }
+
+  /* ── ABOUT / MISSION ── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: center;
+    border-top: 0.5px solid var(--border);
+    padding-top: 6rem;
+  }
+
+  .about-body {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--muted);
+    margin-top: 2rem;
+  }
+
+  .about-body em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+
+  .stat-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .stat {
+    background: var(--palm);
+    padding: 2rem 1.75rem;
+    color: var(--laterite-pale);
+  }
+
+  .stat:nth-child(2) { background: var(--laterite); }
+  .stat:nth-child(3) { background: var(--laterite-light); }
+  .stat:nth-child(4) { background: #3D4E3E; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  /* ── PALETTE ── */
+  .palette-section {
+    border-top: 0.5px solid var(--border);
+  }
+
+  .palette-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-top: 3rem;
+    height: 220px;
+    overflow: hidden;
+  }
+
+  .palette-swatch {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.25rem;
+    transition: flex 0.4s ease;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .palette-swatch:hover { flex: 2; }
+
+  .swatch-name {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 300;
+    transition: opacity 0.3s;
+  }
+
+  .swatch-hex {
+    font-size: 0.72rem;
+    font-family: 'Jost', monospace;
+    font-weight: 200;
+    opacity: 0.65;
+    margin-top: 2px;
+  }
+
+  /* ── SCENTS ── */
+  .scents-section { border-top: 0.5px solid var(--border); }
+
+  .scents-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 3rem;
+  }
+
+  .scent-card {
+    background: white;
+    padding: 2.5rem 2.25rem;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: background 0.4s;
+  }
+
+  .scent-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--laterite);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.35s ease;
+  }
+
+  .scent-card:hover { background: var(--chapel); }
+  .scent-card:hover::before { transform: scaleY(1); }
+
+  .scent-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: var(--palm);
+    letter-spacing: 0.02em;
+  }
+
+  .scent-translation {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--laterite);
+    margin-top: 2px;
+    display: block;
+  }
+
+  .scent-notes {
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .scent-notes span {
+    display: inline-block;
+    margin-right: 0.75rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+  }
+
+  .scent-notes span::before {
+    content: '·';
+    margin-right: 0.5rem;
+    color: var(--laterite);
+    opacity: 0.6;
+  }
+
+  .scent-notes span:first-child::before { display: none; }
+
+  /* ── PILLARS ── */
+  .pillars-section { border-top: 0.5px solid var(--border); }
+
+  .pillars-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-top: 3.5rem;
+  }
+
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--laterite-pale);
+    line-height: 1;
+  }
+
+  .pillar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--palm);
+    margin-top: -0.5rem;
+  }
+
+  .pillar-body {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-top: 0.75rem;
+  }
+
+  /* ── VOICE ── */
+  .voice-section {
+    background: var(--palm);
+    padding: 7rem 2rem;
+    text-align: center;
+  }
+
+  .voice-inner { max-width: 740px; margin: 0 auto; }
+
+  .voice-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--laterite-pale);
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+  }
+
+  .voice-note {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--laterite);
+    margin-top: 2.5rem;
+    opacity: 0.8;
+  }
+
+  /* ── PACKAGING ── */
+  .pack-section { border-top: 0.5px solid var(--border); }
+
+  .pack-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .pack-visual {
+    background: var(--palm);
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pack-visual::before {
+    content: '';
+    position: absolute;
+    inset: 1.5rem;
+    border: 0.5px solid rgba(180,144,106,0.3);
+  }
+
+  .pack-list {
+    list-style: none;
+    margin-top: 1.5rem;
+  }
+
+  .pack-list li {
+    padding: 1.1rem 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 1rem;
+  }
+
+  .pack-list li strong {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--laterite);
+    font-weight: 400;
+    padding-top: 3px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--laterite-pale);
+    padding: 3rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 100%;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+  }
+
+  .footer-right {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--laterite);
+    text-align: right;
+    line-height: 2;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes floatBottle {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-14px); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { height: 300px; }
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .scents-grid { grid-template-columns: 1fr; }
+    .pillars-row { grid-template-columns: 1fr; gap: 2rem; }
+    .palette-strip { grid-template-columns: repeat(5, 1fr); height: 140px; }
+    .pack-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 1.5rem; }
+    .stat-block { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .footer-right { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-left">
+    <svg class="wave-mark" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- outer square frame with rounded corners -->
+      <rect x="2" y="2" width="52" height="52" rx="6" stroke="#B4906A" stroke-width="0.8"/>
+      <!-- three stacked organic waves, each a full S-curve across the mark -->
+      <!-- top wave -->
+      <path d="M10 18 C16 13 22 13 28 18 C34 23 40 23 46 18" stroke="#B4906A" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <!-- mid wave — slightly taller crest -->
+      <path d="M10 28 C16 22 22 22 28 28 C34 34 40 34 46 28" stroke="#B4906A" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <!-- bottom wave — same rhythm -->
+      <path d="M10 38 C16 33 22 33 28 38 C34 43 40 43 46 38" stroke="#B4906A" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1 class="hero-logo">Maré</h1>
+      <p class="hero-sub">Perfumes of Goa</p>
+      <p class="hero-tagline">Not made in Goa.<br>Made from it.</p>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg class="bottle-illustration" viewBox="0 0 180 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- bottle body -->
+      <rect x="50" y="100" width="80" height="200" rx="8" fill="#B4906A" opacity="0.15" stroke="#B4906A" stroke-width="0.8"/>
+      <!-- shoulder taper -->
+      <path d="M68 100 L68 70 Q68 58 80 58 L100 58 Q112 58 112 70 L112 100Z" fill="#B4906A" opacity="0.12" stroke="#B4906A" stroke-width="0.8"/>
+      <!-- neck -->
+      <rect x="78" y="34" width="24" height="28" rx="4" fill="#B4906A" opacity="0.12" stroke="#B4906A" stroke-width="0.8"/>
+      <!-- cap -->
+      <rect x="74" y="22" width="32" height="16" rx="3" fill="#2E3A2F" opacity="0.6"/>
+      <!-- label area -->
+      <rect x="58" y="130" width="64" height="90" rx="2" fill="white" opacity="0.55"/>
+      <!-- label text lines -->
+      <text x="90" y="158" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" font-weight="300" fill="#2E3A2F" letter-spacing="2">Maré</text>
+      <line x1="68" y1="165" x2="112" y2="165" stroke="#B4906A" stroke-width="0.5" opacity="0.5"/>
+      <text x="90" y="176" text-anchor="middle" font-family="Jost, sans-serif" font-size="6" fill="#7A6A5A" letter-spacing="2.5">PRAIA</text>
+      <text x="90" y="190" text-anchor="middle" font-family="Jost, sans-serif" font-size="5" fill="#B4906A" letter-spacing="1.5">PERFUMES OF GOA</text>
+      <text x="90" y="207" text-anchor="middle" font-family="Jost, sans-serif" font-size="5" fill="#B4B2A9" letter-spacing="1">50 ml · Eau de Parfum</text>
+      <!-- wave detail at bottle base -->
+      <path d="M58 268 Q68 262 78 268 Q88 274 98 268 Q108 262 122 268" stroke="#B4906A" stroke-width="0.7" fill="none" opacity="0.5"/>
+    </svg>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<div style="max-width:1100px; margin:0 auto; padding:0 2rem;">
+  <div class="about">
+    <div>
+      <p class="section-eyebrow">The name</p>
+      <h2 class="section-heading">Tide, memory,<br><em style="font-style:italic; color:var(--laterite);">place.</em></h2>
+      <p class="about-body">
+        <em>Maré</em>, the Portuguese word for tide, captures the rhythm of Goa. 
+        The sea that pulls you in at dawn. The incense that drifts from old chapels 
+        in the afternoon. The frangipani that falls without asking permission.<br><br>
+        Artisan perfumes blended in small batches, rooted in the land and its long memory. 
+        Every note traceable to a real place, a real plant, a real season.
+      </p>
+    </div>
+    <div class="stat-block">
+      <div class="stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Scent families</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Natural origin</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">Goa</span>
+        <span class="stat-label">Sourced & blended</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Plastic. Ever.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PALETTE -->
+<section class="palette-section">
+  <p class="section-eyebrow">Colour palette</p>
+  <h2 class="section-heading">The colours<br>of the land.</h2>
+  <div class="palette-strip">
+    <div class="palette-swatch" style="background:#2E3A2F; color:#EDE3D5;">
+      <span class="swatch-name">Palm shade</span>
+      <span class="swatch-hex">#2E3A2F</span>
+    </div>
+    <div class="palette-swatch" style="background:#B4906A; color:#F7F2EB;">
+      <span class="swatch-name">Laterite</span>
+      <span class="swatch-hex">#B4906A</span>
+    </div>
+    <div class="palette-swatch" style="background:#C8A87C; color:#F7F2EB;">
+      <span class="swatch-name">Sand at dusk</span>
+      <span class="swatch-hex">#C8A87C</span>
+    </div>
+    <div class="palette-swatch" style="background:#EDE3D5; color:#5C3D1E;">
+      <span class="swatch-name">Sea foam</span>
+      <span class="swatch-hex">#EDE3D5</span>
+    </div>
+    <div class="palette-swatch" style="background:#F7F2EB; color:#7A6A5A;">
+      <span class="swatch-name">Chapel white</span>
+      <span class="swatch-hex">#F7F2EB</span>
+    </div>
+  </div>
+</section>
+
+<!-- SCENTS -->
+<section class="scents-section">
+  <p class="section-eyebrow">Scent families</p>
+  <h2 class="section-heading">Four registers<br>of Goa.</h2>
+  <div class="scents-grid">
+    <div class="scent-card">
+      <h3 class="scent-name">Praia</h3>
+      <span class="scent-translation">The beach</span>
+      <p class="scent-notes">
+        <span>Sea salt</span>
+        <span>Wet sand</span>
+        <span>Coconut husk</span>
+        <span>Driftwood vetiver</span>
+      </p>
+    </div>
+    <div class="scent-card">
+      <h3 class="scent-name">Capella</h3>
+      <span class="scent-translation">The chapel</span>
+      <p class="scent-notes">
+        <span>Frankincense</span>
+        <span>Old stone</span>
+        <span>Beeswax</span>
+        <span>Dried marigold</span>
+      </p>
+    </div>
+    <div class="scent-card">
+      <h3 class="scent-name">Floresta</h3>
+      <span class="scent-translation">The grove</span>
+      <p class="scent-notes">
+        <span>Frangipani</span>
+        <span>Jasmine</span>
+        <span>Ylang-ylang</span>
+        <span>Green cashew leaf</span>
+      </p>
+    </div>
+    <div class="scent-card">
+      <h3 class="scent-name">Madrugada</h3>
+      <span class="scent-translation">Before dawn</span>
+      <p class="scent-notes">
+        <span>Rain on laterite</span>
+        <span>Tuberose</span>
+        <span>River mud</span>
+        <span>Sandalwood</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars-section">
+  <p class="section-eyebrow">Brand pillars</p>
+  <h2 class="section-heading">What we believe.</h2>
+  <div class="pillars-row">
+    <div>
+      <p class="pillar-num">01</p>
+      <h3 class="pillar-title">Rooted</h3>
+      <p class="pillar-body">Every note traceable to a real place or plant in Goa. No synthetic abstractions, no borrowed exoticism.</p>
+    </div>
+    <div>
+      <p class="pillar-num">02</p>
+      <h3 class="pillar-title">Unhurried</h3>
+      <p class="pillar-body">Small batches, hand-blended. The process is part of the product. We do not scale before we are ready.</p>
+    </div>
+    <div>
+      <p class="pillar-num">03</p>
+      <h3 class="pillar-title">Layered</h3>
+      <p class="pillar-body">Like Goa itself — sea and stone, prayer and carnival, old and alive. Complexity worn lightly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VOICE -->
+<div class="voice-section">
+  <div class="voice-inner">
+    <p class="voice-quote">"Not made in Goa.<br>Made from it."</p>
+    <p class="voice-note">Brand voice · Spare · Sensory · Honest</p>
+  </div>
+</div>
+
+<!-- PACKAGING -->
+<section class="pack-section">
+  <p class="section-eyebrow">Packaging</p>
+  <h2 class="section-heading">The vessel<br>as promise.</h2>
+  <div class="pack-grid">
+    <div class="pack-visual">
+      <svg width="160" height="280" viewBox="0 0 160 280" fill="none">
+        <!-- outer box -->
+        <rect x="20" y="20" width="120" height="240" rx="4" fill="#EDE3D5" stroke="#B4906A" stroke-width="0.6"/>
+        <!-- azulejo tile pattern suggestion -->
+        <rect x="30" y="30" width="100" height="100" rx="2" fill="none" stroke="#B4906A" stroke-width="0.4" opacity="0.4"/>
+        <line x1="55" y1="30" x2="55" y2="130" stroke="#B4906A" stroke-width="0.3" opacity="0.3"/>
+        <line x1="80" y1="30" x2="80" y2="130" stroke="#B4906A" stroke-width="0.3" opacity="0.3"/>
+        <line x1="105" y1="30" x2="105" y2="130" stroke="#B4906A" stroke-width="0.3" opacity="0.3"/>
+        <line x1="30" y1="55" x2="130" y2="55" stroke="#B4906A" stroke-width="0.3" opacity="0.3"/>
+        <line x1="30" y1="80" x2="130" y2="80" stroke="#B4906A" stroke-width="0.3" opacity="0.3"/>
+        <line x1="30" y1="105" x2="130" y2="105" stroke="#B4906A" stroke-width="0.3" opacity="0.3"/>
+        <!-- label -->
+        <text x="80" y="172" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" font-weight="300" fill="#2E3A2F" letter-spacing="3">Maré</text>
+        <line x1="40" y1="180" x2="120" y2="180" stroke="#B4906A" stroke-width="0.5" opacity="0.5"/>
+        <text x="80" y="196" text-anchor="middle" font-family="Jost, sans-serif" font-size="7" fill="#7A6A5A" letter-spacing="3">CAPELLA</text>
+        <text x="80" y="212" text-anchor="middle" font-family="Jost, sans-serif" font-size="6" fill="#B4906A" letter-spacing="2">PERFUMES OF GOA</text>
+        <text x="80" y="240" text-anchor="middle" font-family="Jost, sans-serif" font-size="6" fill="#B4B2A9" letter-spacing="1">50 ml · Eau de Parfum</text>
+      </svg>
+    </div>
+    <div>
+      <ul class="pack-list">
+        <li><strong>Bottle</strong> Amber glass with embossed wave motif at the base. No label adhesive. Silk-screen printed direct.</li>
+        <li><strong>Box</strong> Unbleached kraft outer, lined with a repurposed azulejo-pattern tissue. No plastic window.</li>
+        <li><strong>Label</strong> Single serif column: scent name, family, provenance note. E.g. "Jasmine sourced in Saligão, March 2024."</li>
+        <li><strong>Cap</strong> Dark stained mango wood. Weighted, satisfying. Refillable by post.</li>
+        <li><strong>Typography</strong> Cormorant Garamond for name and scent. Jost Light for all detail copy.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Maré</div>
+  <div class="footer-right">
+    <p>Perfumes of Goa</p>
+    <p style="opacity:0.5; font-size:0.55rem; margin-top:4px;">Brand identity document · 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
